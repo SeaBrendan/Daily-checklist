@@ -72,7 +72,6 @@
     margin-top: 4px; font-weight: 600; position: relative; z-index: 1;
   }
 
-  /* Viewing-past-day banner */
   .viewing-banner {
     display: none;
     margin: 8px auto 0;
@@ -105,7 +104,6 @@
     margin-top: 6px; font-weight: 700; position: relative; z-index: 1;
   }
 
-  /* Weekly $5 tracker */
   .weekly-tracker {
     margin: 12px auto 0;
     background: rgba(255,255,255,0.15);
@@ -372,7 +370,7 @@
       <span class="icon">☀️</span>
       <div class="title-wrap">
         <h2>Morning</h2>
-        <div class="task-count" id="count-morning">0 of 4 done</div>
+        <div class="task-count" id="count-morning">0 of 5 done</div>
       </div>
       <span class="section-check">✅</span>
     </div>
@@ -388,6 +386,10 @@
       <div class="task-item" data-task="m3" onclick="toggleTask(this)">
         <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
         <span class="task-label">Hat, tie, shoes</span>
+      </div>
+      <div class="task-item" data-task="m5" onclick="toggleTask(this)">
+        <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span class="task-label">Make snack box</span>
       </div>
       <div class="task-item" data-task="m4" onclick="toggleTask(this)">
         <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
@@ -463,7 +465,7 @@
       </div>
       <div class="task-item" data-task="d3" onclick="toggleTask(this)">
         <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
-        <span class="task-label">Make snack box</span>
+        <span class="task-label">Finish Homework/Reading</span>
       </div>
     </div>
     <div class="reward-row ipad-reward" id="reward-dinner">
@@ -525,8 +527,6 @@
   const UPSTASH_URL   = 'https://balanced-goat-87907.upstash.io';
   const UPSTASH_TOKEN = 'gQAAAAAAAVdjAAIgcDJhODM0YjFiZWE1ZmU0MWY2OWU0NDg5MWY5MzNhZGFiZQ';
 
-  // ─── Currently viewed date (may differ from today) ────────────────────────
-  // viewingDate is a Date object set to midnight of the day being viewed
   let viewingDate = new Date();
   viewingDate.setHours(0,0,0,0);
 
@@ -548,7 +548,6 @@
     return `week:${mon.getFullYear()}-${mon.getMonth()+1}-${mon.getDate()}`;
   }
 
-  // ─── Upstash REST ─────────────────────────────────────────────────────────
   async function redisGet(key) {
     const res = await fetch(`${UPSTASH_URL}/get/${encodeURIComponent(key)}`, {
       headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` }
@@ -566,7 +565,6 @@
     if (!res.ok) throw new Error(`SET failed: ${res.status}`);
   }
 
-  // ─── Per-day state cache: { 'YYYY-M-D': { tasks } } ──────────────────────
   const dayCache = {};
   let weekData   = {};
   let saveTimer  = null;
@@ -580,17 +578,15 @@
     return dayCache[key];
   }
 
-  // ─── Sync indicator ───────────────────────────────────────────────────────
   function setSyncStatus(msg, cls) {
     const el = document.getElementById('syncIndicator');
     el.textContent = msg;
     el.className = 'sync-indicator' + (cls ? ' ' + cls : '');
   }
 
-  // ─── Load viewing day from Upstash ────────────────────────────────────────
   async function loadDay(d) {
     const key = dateStr(d);
-    if (dayCache[key] !== undefined) return; // already loaded
+    if (dayCache[key] !== undefined) return;
     try {
       const raw = await redisGet(`checklist:${key}`);
       dayCache[key] = raw ? JSON.parse(raw) : {};
@@ -610,7 +606,6 @@
     }
   }
 
-  // ─── Save current day ─────────────────────────────────────────────────────
   function saveState() {
     clearTimeout(saveTimer);
     setSyncStatus('Saving…', 'saving');
@@ -618,7 +613,6 @@
       try {
         const key = dateStr(viewingDate);
         await redisSet(`checklist:${key}`, JSON.stringify(dayCache[key]), 108000);
-        console.log('[Checklist] Day saved:', key);
         setSyncStatus('✓ Saved', '');
         setTimeout(() => setSyncStatus('', ''), 2000);
       } catch(e) {
@@ -634,7 +628,6 @@
     } catch(e) { console.error('[Checklist] Week save failed:', e); }
   }
 
-  // ─── Switch to a different day ────────────────────────────────────────────
   async function switchToDay(d) {
     setSyncStatus('Loading…', 'saving');
     viewingDate = new Date(d);
@@ -650,7 +643,6 @@
     switchToDay(today);
   }
 
-  // ─── Header date + viewing banner ─────────────────────────────────────────
   function updateHeaderDate() {
     const days   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -669,7 +661,6 @@
     }
   }
 
-  // ─── Toggle task ──────────────────────────────────────────────────────────
   function toggleTask(el) {
     const taskId = el.dataset.task;
     const state  = currentState();
@@ -682,7 +673,6 @@
   }
   function renderTask(el, checked) { el.classList.toggle('checked', !!checked); }
 
-  // ─── Section complete ─────────────────────────────────────────────────────
   function checkSectionComplete(sectionId) {
     const card  = document.getElementById('section-' + sectionId);
     const tasks = card.querySelectorAll('.task-item');
@@ -713,7 +703,6 @@
     }
   }
 
-  // ─── Progress + all-done banner ───────────────────────────────────────────
   function updateProgress() {
     const all  = document.querySelectorAll('.task-item').length;
     const done = document.querySelectorAll('.task-item.checked').length;
@@ -747,14 +736,11 @@
         document.getElementById('allDoneMsg').textContent    = "All tasks done — you're on track for $5 this week! 💵";
       }
     } else {
-      // Only remove complete marker if tasks were manually unchecked
       banner.classList.remove('show', 'week-complete');
     }
   }
 
-  // ─── Weekly tracker ───────────────────────────────────────────────────────
   function getWeekDays() {
-    // Always based on the current real week (not viewing date)
     const d    = new Date(); d.setHours(0,0,0,0);
     const diff = d.getDay() === 0 ? -6 : 1 - d.getDay();
     const mon  = new Date(d); mon.setDate(d.getDate() + diff);
@@ -783,7 +769,6 @@
     });
   }
 
-  // ─── Render all tasks for current viewing day ─────────────────────────────
   function renderAll() {
     const state = currentState();
     document.querySelectorAll('.task-item').forEach(el =>
@@ -809,7 +794,6 @@
     updateProgress();
   }
 
-  // ─── Reset current day ────────────────────────────────────────────────────
   async function resetAll() {
     const ds = dateStr(viewingDate);
     if (!confirm(`Reset all tasks for ${ds}?`)) return;
@@ -824,7 +808,6 @@
     setTimeout(() => setSyncStatus('', ''), 2000);
   }
 
-  // ─── Effects ──────────────────────────────────────────────────────────────
   function launchIpadConfetti() { _confetti(['#007AFF','#34AADC','#FFFFFF','#5AC8FA','#0056CC','#AAD4FF'], 70); }
   function launchConfetti()     { _confetti(['#FF9A3C','#5BC4A0','#E85D7A','#7B78E8','#FFD700','#FF6B6B','#4ECDC4'], 80); }
   function _confetti(colors, count) {
@@ -876,7 +859,6 @@
     })();
   }
 
-  // ─── Init ─────────────────────────────────────────────────────────────────
   (async () => {
     viewingDate = new Date(); viewingDate.setHours(0,0,0,0);
     await Promise.all([loadDay(viewingDate), loadWeek()]);
