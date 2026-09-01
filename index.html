@@ -379,6 +379,10 @@
         <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
         <span class="task-label">Make bed, get dressed, brush hair, deodorant</span>
       </div>
+      <div class="task-item" data-task="m5" onclick="toggleTask(this)">
+        <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span class="task-label">Make snack box</span>
+      </div>
       <div class="task-item" data-task="m2" onclick="toggleTask(this)">
         <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
         <span class="task-label">Eat, do dishes, brush teeth</span>
@@ -387,22 +391,18 @@
         <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
         <span class="task-label">Hat, tie, shoes</span>
       </div>
-      <div class="task-item" data-task="m5" onclick="toggleTask(this)">
-        <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
-        <span class="task-label">Make snack box</span>
-      </div>
       <div class="task-item" data-task="m4" onclick="toggleTask(this)">
         <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
         <span class="task-label">Pack bag and special items (snack, violin, etc)</span>
       </div>
     </div>
     <div class="reward-row ipad-reward" id="reward-morning">
-      <span class="reward-icon">📱</span>
+      <span class="reward-icon">🍬</span>
       <div class="reward-text-wrap">
         <div class="reward-label">Unlock Reward</div>
-        <div class="reward-name">iPad Time</div>
+        <div class="reward-name">Gum or Mint in Car</div>
       </div>
-      <div class="ipad-timer"><div class="timer-pill">30 min 🔒</div></div>
+      <div class="ipad-timer"><div class="timer-pill">Locked 🔒</div></div>
     </div>
   </div>
 
@@ -419,7 +419,7 @@
     <div class="task-list">
       <div class="task-item" data-task="a1" onclick="toggleTask(this)">
         <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
-        <span class="task-label">Change out of uniform</span>
+        <span class="task-label">Change and put away all clothes</span>
       </div>
       <div class="task-item" data-task="a2" onclick="toggleTask(this)">
         <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
@@ -435,12 +435,12 @@
       </div>
     </div>
     <div class="reward-row ipad-reward" id="reward-afterschool">
-      <span class="reward-icon">📱</span>
+      <span class="reward-icon">🍨</span>
       <div class="reward-text-wrap">
         <div class="reward-label">Unlock Reward</div>
-        <div class="reward-name">iPad Time</div>
+        <div class="reward-name">Dessert</div>
       </div>
-      <div class="ipad-timer"><div class="timer-pill">30 min 🔒</div></div>
+      <div class="ipad-timer"><div class="timer-pill">Locked 🔒</div></div>
     </div>
   </div>
 
@@ -469,12 +469,12 @@
       </div>
     </div>
     <div class="reward-row ipad-reward" id="reward-dinner">
-      <span class="reward-icon">📱</span>
+      <span class="reward-icon">📺</span>
       <div class="reward-text-wrap">
         <div class="reward-label">Unlock Reward</div>
-        <div class="reward-name">iPad Time</div>
+        <div class="reward-name">TV Time</div>
       </div>
-      <div class="ipad-timer"><div class="timer-pill">30 min 🔒</div></div>
+      <div class="ipad-timer"><div class="timer-pill">Locked 🔒</div></div>
     </div>
   </div>
 
@@ -687,7 +687,7 @@
       card.classList.add('completed');
       reward.classList.add('lit');
       if (ipadSections.includes(sectionId)) {
-        reward.querySelector('.timer-pill').textContent = '30 min 🔓';
+        reward.querySelector('.timer-pill').textContent = 'Unlocked 🔓';
         launchIpadConfetti();
       } else {
         launchConfetti();
@@ -698,7 +698,7 @@
       card.classList.remove('completed');
       reward.classList.remove('lit');
       if (ipadSections.includes(sectionId)) {
-        reward.querySelector('.timer-pill').textContent = '30 min 🔒';
+        reward.querySelector('.timer-pill').textContent = 'Locked 🔒';
       }
     }
   }
@@ -783,11 +783,11 @@
       if (done === tasks.length) {
         card.classList.add('completed');
         reward.classList.add('lit');
-        if (ipadSections.includes(s)) reward.querySelector('.timer-pill').textContent = '30 min 🔓';
+        if (ipadSections.includes(s)) reward.querySelector('.timer-pill').textContent = 'Unlocked 🔓';
       } else {
         card.classList.remove('completed');
         reward.classList.remove('lit');
-        if (ipadSections.includes(s)) reward.querySelector('.timer-pill').textContent = '30 min 🔒';
+        if (ipadSections.includes(s)) reward.querySelector('.timer-pill').textContent = 'Locked 🔒';
       }
     });
     renderWeeklyTracker();
