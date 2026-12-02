@@ -1,4 +1,4 @@
-name = "checklist-gatekeeper"
+name = "daily-checklist"
 main = "src/index.js"
 compatibility_date = "2025-11-01"
 

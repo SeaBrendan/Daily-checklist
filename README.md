@@ -6,7 +6,7 @@ database token never reaches the browser.
 
 ## Gatekeeper setup
 
-The Worker (`checklist-gatekeeper`) only allows:
+The Worker (`daily-checklist`) only allows:
 
 - `GET /api/get?key=…` and `POST /api/set {key, value, ex}`
 - keys `checklist:<y>-<m>-<d>` (TTL up to 108000 s) and `week:<y>-<m>-<d>` (TTL up to 691200 s)
@@ -19,10 +19,10 @@ Everything else is refused. Run the tests with `cd gatekeeper && node --test`.
 
 1. In the Cloudflare dashboard (the same account as the potluck app), open
    **Workers & Pages → Create → Import a repository** and pick `SeaBrendan/Daily-checklist`.
-2. Project name: `checklist-gatekeeper` (it must match `name` in `wrangler.toml`).
-3. Under the build settings, set **Root directory** to `gatekeeper`, leave the build
+2. Project name: `daily-checklist` (it must match `name` in `wrangler.toml`).
+3. Under **Advanced settings**, set **Path** to `gatekeeper`, leave the build
    command empty and keep the deploy command `npx wrangler deploy`.
-4. Deploy, then note the Worker's URL, e.g. `https://checklist-gatekeeper.<your-subdomain>.workers.dev`.
+4. Deploy, then note the Worker's URL, e.g. `https://daily-checklist.<your-subdomain>.workers.dev`.
 
 ### 2. Add the two secrets
 
@@ -41,7 +41,7 @@ Never put these values in any file in this repo.
 At the top of the `<script>` in `index.html`, set:
 
 ```js
-const GATEKEEPER_URL = 'https://checklist-gatekeeper.<your-subdomain>.workers.dev';
+const GATEKEEPER_URL = 'https://daily-checklist.<your-subdomain>.workers.dev';
 ```
 
 (no trailing slash), commit it to `main`, and check that the page loads and saves (“✓ Saved”).
