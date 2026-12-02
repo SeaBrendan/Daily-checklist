@@ -1,4 +1,4 @@
-// checklist-gatekeeper
+// daily-checklist (gatekeeper Worker)
 //
 // A tiny Cloudflare Worker that sits between the Daily Checklist page and
 // Upstash Redis. The Upstash URL and token live only here, as Wrangler secrets

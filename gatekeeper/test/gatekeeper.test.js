@@ -37,7 +37,7 @@ beforeEach(() => {
 
 afterEach(() => { globalThis.fetch = realFetch; });
 
-const BASE = 'https://checklist-gatekeeper.example.workers.dev';
+const BASE = 'https://daily-checklist.example.workers.dev';
 
 function get(key, headers = { Origin: ORIGIN }) {
   return worker.fetch(new Request(`${BASE}/api/get?key=${encodeURIComponent(key)}`, { headers }), env);
