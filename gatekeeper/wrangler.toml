@@ -1,0 +1,12 @@
+name = "checklist-gatekeeper"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+# Not secret: the only site whose browser requests get CORS headers.
+[vars]
+ALLOWED_ORIGIN = "https://seabrendan.github.io"
+
+# Secrets (set in the Cloudflare dashboard or with `npx wrangler secret put`,
+# never written in this file):
+#   UPSTASH_URL    e.g. https://<your-db>.upstash.io
+#   UPSTASH_TOKEN  the Upstash REST token

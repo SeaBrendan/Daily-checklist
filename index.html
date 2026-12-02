@@ -524,8 +524,8 @@
 </div>
 
 <script>
-  const UPSTASH_URL   = 'https://balanced-goat-87907.upstash.io';
-  const UPSTASH_TOKEN = 'gQAAAAAAAVdjAAIgcDJhODM0YjFiZWE1ZmU0MWY2OWU0NDg5MWY5MzNhZGFiZQ';
+  // Cloudflare Worker that talks to the database for us (see README).
+  const GATEKEEPER_URL = 'https://checklist-gatekeeper.YOUR-SUBDOMAIN.workers.dev';
 
   let viewingDate = new Date();
   viewingDate.setHours(0,0,0,0);
@@ -549,18 +549,15 @@
   }
 
   async function redisGet(key) {
-    const res = await fetch(`${UPSTASH_URL}/get/${encodeURIComponent(key)}`, {
-      headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` }
-    });
+    const res = await fetch(`${GATEKEEPER_URL}/api/get?key=${encodeURIComponent(key)}`);
     if (!res.ok) throw new Error(`GET failed: ${res.status}`);
     return (await res.json()).result;
   }
   async function redisSet(key, value, ex) {
-    const cmd = ex ? ['SET', key, value, 'EX', ex] : ['SET', key, value];
-    const res = await fetch(`${UPSTASH_URL}/pipeline`, {
+    const res = await fetch(`${GATEKEEPER_URL}/api/set`, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${UPSTASH_TOKEN}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify([cmd])
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key, value, ex })
     });
     if (!res.ok) throw new Error(`SET failed: ${res.status}`);
   }
